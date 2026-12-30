@@ -4,10 +4,14 @@
 image:
   # -- container image repo
   repository: squat/generic-device-plugin
-  # -- image pullPolicy is set to always because tag is set to latest
-  pullPolicy: Always
+  # -- image pull policy
+  pullPolicy: IfNotPresent
   # -- Overrides the image tag whose default is the chart appVersion.
-  tag: "latest"
+  # Ignored when `image.digest` is set.
+  tag: ""
+  # -- Image digest (e.g. `sha256:...`) that pins the image immutably.
+  # Takes precedence over `image.tag` when set.
+  digest: ""
 # -- override the name of the chart resources
 nameOverride: ""
 # -- override the fullname of the chart resources

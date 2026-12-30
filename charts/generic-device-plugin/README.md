@@ -1,6 +1,6 @@
 # generic-device-plugin
 
-![Version: 0.2.1](https://img.shields.io/badge/Version-0.2.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.3.0](https://img.shields.io/badge/AppVersion-0.3.0-informational?style=flat-square)
+![Version: 0.3.0](https://img.shields.io/badge/Version-0.3.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.3.0](https://img.shields.io/badge/AppVersion-0.3.0-informational?style=flat-square)
 
 A Helm chart for deploying the generic-device-plugin on Kubernetes
 
@@ -19,9 +19,10 @@ A Helm chart for deploying the generic-device-plugin on Kubernetes
 | devices | list | `[]` | list of device specs that replace the built-in device args when non-empty. See https://github.com/squat/generic-device-plugin#overview for the schema. |
 | fullnameOverride | string | `""` | override the fullname of the chart resources |
 | hostPathMounts | list | `[]` | additional hostPath volumes to mount into the container. Each entry: {name, hostPath, mountPath?, readOnly?, type?}. mountPath defaults to hostPath when unset. IMPORTANT: if any entry's effective mountPath is /dev or under /dev/* the default /dev hostPath mount is dropped. |
-| image.pullPolicy | string | `"Always"` | image pullPolicy is set to always because tag is set to latest |
+| image.digest | string | `""` | Image digest (e.g. `sha256:...`) that pins the image immutably. Takes precedence over `image.tag` when set. |
+| image.pullPolicy | string | `"IfNotPresent"` | image pull policy |
 | image.repository | string | `"squat/generic-device-plugin"` | container image repo |
-| image.tag | string | `"latest"` | Overrides the image tag whose default is the chart appVersion. |
+| image.tag | string | `""` | Overrides the image tag whose default is the chart appVersion. Ignored when `image.digest` is set. |
 | nameOverride | string | `""` | override the name of the chart resources |
 | podAnnotations | object | `{}` | additional annotations for the generic-device-plugin pod |
 | podLabels | object | `{}` | additional labels for the generic-device-plugin pod |
